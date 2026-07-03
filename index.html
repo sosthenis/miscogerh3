@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PTT · MIS-COGERH — Terceira Entrega</title>
+<meta name="description" content="MIS-COGERH — Modelo Integrado de Sustentabilidade e Controladoria · PTT PPAC/UFC">
+
+<!-- Tipografia: Fraunces (display) + Inter (texto) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ==========================================================
+   MIS-COGERH · Paleta institucional COGERH (azul + branco + degradês)
+   ========================================================== */
+:root {
+  --bg:        #F4F8FC;   /* branco-azulado de fundo */
+  --bg-2:      #E9F1F8;   /* faixa alternada */
+  --paper:     #FFFFFF;   /* cards */
+  --ink:       #12314A;   /* texto principal (azul-marinho) */
+  --ink-2:     #4E6B82;   /* texto secundário */
+  --line:      #D9E5EF;   /* bordas */
+  --navy:      #063553;   /* azul profundo (footer, barras) */
+  --blue:      #0072BC;   /* azul COGERH primário */
+  --blue-2:    #2E9BD6;   /* azul claro */
+  --blue-soft: #E3F0FA;   /* azul diluído */
+  --cyan-soft: #DFF3FB;
+  --grad:      linear-gradient(135deg, #005B9E 0%, #0072BC 55%, #2E9BD6 100%);
+  --grad-soft: linear-gradient(180deg, #F4F8FC 0%, #E3F0FA 100%);
+  --sage:      #4E9B62;   /* dimensão A */
+  --sage-soft: #E7F3EA;
+  --teal:      #1B8B9C;   /* dimensão S */
+  --teal-soft: #E1F2F5;
+  --gold:      #B98A1D;   /* dimensão G */
+  --gold-soft: #F7EED9;
+  --ok:   #3C9A57;
+  --warn: #D9A13B;
+  --bad:  #C75C4A;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(6,53,83,.06), 0 10px 28px -14px rgba(6,53,83,.22);
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+h1,h2,h3 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.01em; }
+a { color: inherit; }
+::selection { background: var(--blue-soft); }
+
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+/* ---------- Navbar ---------- */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+  background: rgba(255,255,255,.88); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.nav-in { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.brand-mark {
+  width: 34px; height: 34px; border-radius: 9px; background: var(--grad);
+  color: #fff; display: grid; place-items: center;
+  font-family: var(--font-display); font-weight: 700; font-size: 15px;
+}
+.brand b { font-family: var(--font-display); font-size: 17px; }
+.brand small { display: block; font-size: 11px; color: var(--ink-2); font-weight: 500; }
+.nav-links { display: flex; gap: 24px; font-size: 14px; font-weight: 500; }
+.nav-links a { text-decoration: none; color: var(--ink-2); transition: color .2s; }
+.nav-links a:hover, .nav-links a:focus-visible { color: var(--blue); }
+#menuBtn { display: none; background: none; border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; cursor: pointer; font-size: 18px; line-height: 1; color: var(--ink); }
+#mobileMenu { display: none; border-top: 1px solid var(--line); background: #fff; padding: 10px 24px 16px; }
+#mobileMenu a { display: block; padding: 8px 0; text-decoration: none; font-size: 15px; color: var(--ink); }
+@media (max-width: 900px) { .nav-links { display: none; } #menuBtn { display: block; } }
+
+/* ---------- Hero ---------- */
+header { padding: 130px 0 84px; position: relative; overflow: hidden; background: var(--grad); color: #fff; }
+header::before { /* textura de ondas d'água sutil */
+  content: ""; position: absolute; inset: 0; opacity: .12; pointer-events: none;
+  background:
+    radial-gradient(120% 70% at 85% -10%, #fff 0%, transparent 55%),
+    radial-gradient(90% 60% at 10% 110%, #003B66 0%, transparent 60%);
+}
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+  color: #fff; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.3);
+  padding: 6px 14px; border-radius: 999px; margin-bottom: 26px; backdrop-filter: blur(4px);
+}
+header h1 { font-size: clamp(40px, 6vw, 64px); line-height: 1.06; }
+header h1 em { font-style: italic; color: #BFE3F8; }
+.lede { margin-top: 22px; font-size: clamp(17px, 2vw, 19px); color: rgba(255,255,255,.88); max-width: 68ch; }
+.lede strong { color: #fff; }
+.hero-actions { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 12px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 22px; border-radius: 999px; font-size: 15px; font-weight: 600;
+  text-decoration: none; transition: transform .15s, box-shadow .15s, background .2s;
+  border: 1px solid transparent; cursor: pointer; font-family: var(--font-body);
+}
+.btn:hover { transform: translateY(-1px); }
+.btn-primary { background: #fff; color: var(--blue); }
+.btn-primary:hover { box-shadow: 0 8px 24px -8px rgba(0,0,0,.35); }
+.btn-ghost { background: transparent; border-color: rgba(255,255,255,.5); color: #fff; }
+.btn-ghost:hover { border-color: #fff; background: rgba(255,255,255,.1); }
+/* variação para uso em fundos claros */
+.btn-blue { background: var(--blue); color: #fff; }
+.btn-blue:hover { background: #005B9E; box-shadow: var(--shadow); }
+.btn-outline { background: transparent; border-color: var(--line); color: var(--ink); }
+.btn-outline:hover { border-color: var(--blue); color: var(--blue); }
+.hero-meta { margin-top: 44px; display: flex; flex-wrap: wrap; gap: 28px 44px; font-size: 14px; color: rgba(255,255,255,.75); }
+.hero-meta b { display: block; color: #fff; font-size: 15px; margin-bottom: 2px; }
+
+/* ---------- Seções ---------- */
+section { padding: 76px 0; }
+section.alt { background: var(--bg-2); }
+.kicker { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--blue); margin-bottom: 10px; }
+section h2 { font-size: clamp(28px, 4vw, 40px); margin-bottom: 14px; }
+.section-lede { color: var(--ink-2); max-width: 72ch; margin-bottom: 40px; }
+
+/* ---------- Cards ---------- */
+.grid { display: grid; gap: 16px; }
+.g2 { grid-template-columns: repeat(2, 1fr); }
+.g3 { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 900px) { .g3 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 620px) { .g2, .g3 { grid-template-columns: 1fr; } }
+
+.card {
+  background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 24px; transition: transform .25s, box-shadow .25s;
+}
+.card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+.card .tag {
+  display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .06em;
+  color: var(--blue); background: var(--blue-soft); border-radius: 6px;
+  padding: 3px 8px; margin-bottom: 12px;
+}
+.card h3 { font-size: 18px; margin-bottom: 8px; }
+.card p { font-size: 14px; color: var(--ink-2); }
+.card p b { color: var(--ink); }
+
+.feature {
+  background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--blue);
+  border-radius: var(--radius); padding: 30px 34px; margin-bottom: 40px;
+}
+.feature h3 { font-size: 21px; margin-bottom: 10px; }
+.feature p { color: var(--ink-2); max-width: 95ch; }
+.feature p + p { margin-top: 12px; }
+.feature p strong { color: var(--ink); }
+
+/* ---------- Tabelas ---------- */
+.tbl-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
+table { width: 100%; min-width: 680px; border-collapse: collapse; font-size: 14px; }
+caption { caption-side: top; text-align: left; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); padding: 14px 16px 6px; }
+th { text-align: left; font-weight: 600; font-size: 12px; letter-spacing: .05em; text-transform: uppercase; color: #fff; padding: 13px 16px; background: var(--navy); white-space: nowrap; }
+td { padding: 13px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: #F6FAFD; }
+.tbl-block { margin-bottom: 48px; }
+.tbl-block:last-child { margin-bottom: 0; }
+
+/* Pills de dimensão */
+.pill { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+.pill-a { background: var(--sage-soft); color: var(--sage); }
+.pill-s { background: var(--teal-soft); color: var(--teal); }
+.pill-g { background: var(--gold-soft); color: var(--gold); }
+.pill-c { background: var(--blue-soft); color: var(--blue); }
+.pill-ok   { background: var(--sage-soft); color: var(--ok); }
+.pill-hoje { background: var(--blue-soft); color: var(--blue); }
+.pill-next { background: var(--gold-soft); color: var(--gold); }
+
+/* ---------- Arquitetura (Figura 1) ---------- */
+.arch { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--paper); }
+.arch-cap { background: var(--grad); color: #fff; text-align: center; padding: 14px; font-family: var(--font-display); font-size: 15px; }
+.arch-dims { display: grid; grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 860px) { .arch-dims { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .arch-dims { grid-template-columns: 1fr; } }
+.arch-dim { padding: 22px 18px; text-align: center; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.arch-dim:last-child { border-right: none; }
+.arch-dim .glyph { font-size: 24px; display: block; margin-bottom: 8px; }
+.arch-dim h4 { font-family: var(--font-display); font-size: 16px; margin-bottom: 6px; }
+.arch-dim p { font-size: 12.5px; color: var(--ink-2); }
+.arch-band { text-align: center; padding: 12px; font-size: 14px; font-weight: 600; border-bottom: 1px solid var(--line); }
+.arch-band.geo  { background: var(--sage-soft); color: var(--sage); }
+.arch-band.dash { background: var(--blue-soft); color: var(--blue); border-bottom: none; }
+
+/* ---------- Metas: progress ---------- */
+.meta-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; gap: 10px; }
+.meta-head b { font-family: var(--font-display); font-size: 17px; }
+.meta-pct { font-size: 13px; font-weight: 700; color: var(--blue); }
+.bar { height: 7px; border-radius: 999px; background: var(--bg-2); overflow: hidden; margin-top: 12px; }
+.bar i { display: block; height: 100%; border-radius: 999px; background: var(--grad); width: 0; transition: width 1.1s cubic-bezier(.4,0,.2,1); }
+.bar i.done { background: var(--ok); }
+.status { font-size: 12.5px; color: var(--ink-2); margin-top: 8px; }
+
+/* ---------- Dashboard embed ---------- */
+.dash { border: 1px solid var(--line); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); background: var(--paper); }
+.dash-top {
+  background: var(--grad); color: #fff; padding: 16px 22px;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+}
+.dash-top b { font-family: var(--font-display); font-size: 16px; font-weight: 600; }
+.dash-top span { font-size: 12px; opacity: .85; }
+.dash-alert {
+  display: flex; gap: 12px; align-items: flex-start;
+  background: var(--blue-soft); border: 1px solid #BBDDF2; border-radius: 12px;
+  padding: 14px 18px; font-size: 14px; margin-bottom: 22px; color: var(--ink);
+}
+.dash-alert span { font-size: 18px; line-height: 1; }
+.dash-holder { background: var(--bg); }
+.dash-placeholder { text-align: center; padding: 64px 24px; }
+.dash-holder iframe { display: block; width: 100%; height: 720px; border: none; background: var(--bg); }
+@media (max-width: 720px) { .dash-holder iframe { height: 560px; } }
+
+/* ---------- Referências ---------- */
+.refs { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px 34px; }
+.refs li { margin-bottom: 12px; padding-left: 2rem; text-indent: -2rem; font-size: 14.5px; list-style: none; color: var(--ink-2); }
+.refs li b { color: var(--ink); }
+
+/* ---------- Footer ---------- */
+footer { background: var(--navy); color: #EAF3FA; padding: 56px 0 0; }
+.foot-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; padding-bottom: 44px; }
+@media (max-width: 720px) { .foot-grid { grid-template-columns: 1fr; } }
+footer h4 { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--blue-2); margin-bottom: 14px; font-family: var(--font-body); }
+footer p, footer li { font-size: 14px; opacity: .8; }
+footer ul { list-style: none; }
+footer li { margin-bottom: 8px; }
+footer a { text-decoration: none; }
+footer a:hover { color: var(--blue-2); opacity: 1; }
+.foot-bar { border-top: 1px solid rgba(234,243,250,.15); padding: 18px 0; text-align: center; font-size: 12px; opacity: .55; }
+
+/* ---------- Voltar ao topo ---------- */
+#btnTop {
+  position: fixed; bottom: 24px; right: 24px; z-index: 40;
+  width: 46px; height: 46px; border-radius: 50%; border: none; cursor: pointer;
+  background: var(--blue); color: #fff; font-size: 18px;
+  box-shadow: var(--shadow); opacity: 0; pointer-events: none; transition: opacity .25s, transform .15s;
+}
+#btnTop:hover { transform: translateY(-2px); background: #005B9E; }
+
+/* ---------- Reveal ---------- */
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+  .bar i { transition: none; }
+}
+
+/* ---------- Impressão ---------- */
+@media print {
+  nav, #btnTop, .hero-actions, #mobileMenu, .dash-alert { display: none !important; }
+  header { padding-top: 40px; background: #fff !important; color: #000 !important; }
+  header h1 em { color: #000; }
+  .lede, .hero-meta { color: #333 !important; }
+  .hero-meta b { color: #000 !important; }
+  body { background: #fff; }
+  th { background: #eee !important; color: #000 !important; }
+  .card, .dash, .refs, .arch, .tbl-scroll { box-shadow: none !important; }
+  section { padding: 32px 0; page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============ NAVBAR ============ -->
+<nav>
+  <div class="wrap nav-in">
+    <a href="#" class="brand">
+      <span class="brand-mark">M</span>
+      <span><b>MIS-COGERH</b><small>PTT · PPAC / UFC</small></span>
+    </a>
+    <div class="nav-links">
+      <a href="#cronograma">Cronograma</a>
+      <a href="#produto">Produto e Metas</a>
+      <a href="#metodologia">Metodologia</a>
+      <a href="#resultados">Resultados</a>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#sintese">Síntese</a>
+      <a href="#referencias">Referências</a>
+    </div>
+    <button id="menuBtn" aria-label="Menu">☰</button>
+  </div>
+  <div id="mobileMenu">
+    <a href="#cronograma">Cronograma</a>
+    <a href="#produto">Produto e Metas</a>
+    <a href="#metodologia">Metodologia</a>
+    <a href="#resultados">Resultados</a>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#sintese">Síntese</a>
+    <a href="#referencias">Referências</a>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header>
+  <div class="wrap">
+    <span class="eyebrow">Terceira Entrega · 03/07/2026 · Disciplina de Controladoria</span>
+    <h1>PTT · MIS · <em>COGERH</em></h1>
+    <p class="lede">
+      O <strong>Modelo Integrado de Sustentabilidade e Controladoria</strong>, aplicado à futura
+      <strong>Gerência Regional do Crato/CE</strong>, integra indicadores nas dimensões
+      Ambiental, Social, Governança e Controladoria (A/S/G/C), o Programa <strong>GEO Verde</strong>
+      e um protótipo de dashboard institucional — fortalecendo a eficiência administrativa,
+      a rastreabilidade dos recursos públicos, o monitoramento de resultados e a cultura organizacional sustentável.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="METODOLOGIA___NOVOS_ELEMENTOS.pdf" target="_blank">Ver o PDF</a>
+      <a class="btn btn-ghost" href="METODOLOGIA___NOVOS_ELEMENTOS.pdf" download>Baixar documento ↓</a>
+    </div>
+    <div class="hero-meta">
+      <div><b>Equipe</b>Ana Christine · Daniel · Sósthenis L. Timóteo</div>
+      <div><b>Orientação</b>Profª Alessandra Coutinho Vasconcelos</div>
+      <div><b>Programa</b>Mestrado Profissional em Administração e Controladoria (PPAC/UFC)</div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ CRONOGRAMA DE ENTREGAS ============ -->
+<section id="cronograma" class="reveal">
+  <div class="wrap">
+    <p class="kicker">Entregas Artigo / PTT</p>
+    <h2>Cronograma de entregas</h2>
+    <p class="section-lede">Quatro entregas cumpridas até hoje (03/07); restam a versão completa apresentada em 17/07 e a versão final por e-mail em 26/07 — impreterivelmente.</p>
+    <div class="tbl-scroll">
+      <table>
+        <thead><tr><th>Entrega</th><th>Data</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Apresentação do Projeto (Quadro de Congruência: tema, questão de pesquisa, objetivos, referencial, metodologia)</td><td>08/05/2026</td><td><span class="pill pill-ok">OK</span></td></tr>
+          <tr><td>Partes fracionadas: Introdução (contextualização, justificativa e breve descrição metodológica)</td><td>29/05/2026</td><td><span class="pill pill-ok">OK</span></td></tr>
+          <tr><td>Partes fracionadas: Referencial Teórico, procedimentos metodológicos e instrumento de coleta alinhado aos objetivos</td><td>19/06/2026</td><td><span class="pill pill-ok">OK</span></td></tr>
+          <tr><td><b>Metodologia completa, Objetivos (geral/específicos) e Resultados (ilustrações)</b></td><td><b>03/07/2026</b></td><td><span class="pill pill-hoje">HOJE</span></td></tr>
+          <tr><td>Artigo completo: título, pergunta de pesquisa, objetivos, resultados com confronto teórico-empírico e conclusões</td><td>17/07/2026</td><td><span class="pill pill-next">A ENTREGAR</span></td></tr>
+          <tr><td>Versão completa (Word e PDF) por e-mail — versão da avaliação</td><td>26/07/2026</td><td><span class="pill pill-next">A ENTREGAR</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRODUTO E METAS ============ -->
+<section id="produto" class="alt reveal">
+  <div class="wrap">
+    <p class="kicker">Seção 1</p>
+    <h2>Produto Técnico-Tecnológico e Metas</h2>
+
+    <div class="feature">
+      <h3>O produto</h3>
+      <p>O PTT corresponde ao <strong>MIS-COGERH — Modelo Integrado de Sustentabilidade e Controladoria</strong>, aplicado à futura Gerência Regional do Crato/CE. Foi estruturado para integrar indicadores nas dimensões <strong>A/S/G/C</strong>, o <strong>Programa GEO Verde</strong> e um protótipo de <strong>dashboard institucional</strong>, com a finalidade de fortalecer a eficiência administrativa, a rastreabilidade dos recursos públicos, o monitoramento de resultados e a cultura organizacional sustentável da unidade.</p>
+      <p>No plano tecnológico-gerencial, o MIS-COGERH funciona como <strong>artefato de apoio à decisão</strong>: combina matriz de indicadores, requisitos de sustentabilidade, mecanismos de engajamento e rotinas de controle. Sua contribuição central é transformar práticas ambientais e administrativas já levantadas em um sistema organizado de acompanhamento, evidência, responsabilização e melhoria contínua.</p>
+    </div>
+
+    <div class="grid g3">
+      <div class="card"><span class="tag">M1</span><h3>Diagnóstico institucional</h3><p>Consolidar o diagnóstico das práticas de sustentabilidade e mapear lacunas associadas à futura sede do Crato/CE, com base em análise documental (G. Ambiental, G. Manutenção e setores responsáveis).</p></div>
+      <div class="card"><span class="tag">M2</span><h3>Matriz de requisitos sustentáveis</h3><p>Definir e classificar os requisitos dos 4 elementos construtivos — fotovoltaico, poço profundo, LED e drenagem pluvial — como obrigatórios, recomendáveis ou de implantação futura.</p></div>
+      <div class="card"><span class="tag">M3</span><h3>Matriz ESG + Controladoria</h3><p>Construir matriz com ≥ 12 indicadores nas dimensões A/S/G/C, especificando fórmula, fonte, responsável, periodicidade e evidência de comprovação.</p></div>
+      <div class="card"><span class="tag">M4</span><h3>Programa GEO Verde</h3><p>Especificar a Gestão Ecoeficiente Operacional, com mecânicas de gamificação vinculadas a indicadores de governança, cultura organizacional e sustentabilidade.</p></div>
+      <div class="card"><span class="tag">M5</span><h3>Validação institucional</h3><p>Submeter o modelo a gestor da COGERH e registrar a percepção por instrumento estruturado: clareza, aplicabilidade e viabilidade.</p></div>
+      <div class="card"><span class="tag">M6</span><h3>Impacto potencial</h3><p>Estimar o impacto por dimensão, usando gerências regionais existentes como linha de base e projetando metas para a futura unidade do Crato/CE.</p></div>
+      <div class="card"><span class="tag">M7</span><h3>Dashboard e subproduto digital</h3><p>Especificar e prototipar em baixa fidelidade o dashboard: matriz de indicadores, metas, divulgação, questionários, capacitação e ranking GEO Verde.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ METODOLOGIA ============ -->
+<section id="metodologia" class="reveal">
+  <div class="wrap">
+    <p class="kicker">Seção 2</p>
+    <h2>Metodologia</h2>
+    <p class="section-lede">Abordagem <strong>qualitativa</strong>, com objetivos descritivos e explicativos, conduzida como <strong>estudo de caso</strong> (YIN, 2018) da COGERH, tendo como unidade de aplicação a futura Gerência Regional do Crato/CE. O procedimento principal é a <strong>análise documental</strong>: relatórios gerenciais, indicadores de desempenho, normativos internos, documentos técnicos da futura sede, registros do Programa GEO Verde e informações do <strong>SMAS-COGERH</strong> — solicitados formalmente aos setores responsáveis. Os dados são tratados por <strong>análise de conteúdo temática</strong> (BARDIN, 2011), com categorização a priori nas dimensões A/S/G/C; a triangulação entre documentos, depoimentos técnicos e referencial normativo assegura consistência lógica e reduz a dependência de inferências não documentadas.</p>
+
+    <div class="tbl-block">
+      <div class="tbl-scroll">
+        <table>
+          <caption>Quadro 1 — Metodologia aplicada por etapa de pesquisa</caption>
+          <thead><tr><th>Etapa</th><th>Natureza</th><th>Técnica aplicada</th><th>Setor / fonte</th><th>Meta</th></tr></thead>
+          <tbody>
+            <tr><td>1. Delimitação do problema e escopo</td><td>Documental</td><td>Análise de escopo e registro de premissas</td><td>Equipe do PTT</td><td><b>PTT / M1</b></td></tr>
+            <tr><td>2. Diagnóstico institucional</td><td>Documental + complementar</td><td>Análise documental + conversa técnica</td><td>Gerência Ambiental e Gerência de Manutenção</td><td><b>M1</b></td></tr>
+            <tr><td>3. Revisão teórica e normativa</td><td>Documental bibliográfica</td><td>Revisão dirigida ao produto</td><td>Literatura técnica, normas e referências de ESG/controladoria</td><td>—</td></tr>
+            <tr><td>4. Arquitetura conceitual</td><td>Documental</td><td>Modelagem conceitual em camadas A/S/G/C</td><td>Equipe do PTT</td><td><b>M3 / M4</b></td></tr>
+            <tr><td>5. Matriz de requisitos sustentáveis</td><td>Documental + técnica</td><td>Extração de dados construtivos + checklist</td><td>Gerência de Manutenção / projeto da obra</td><td><b>M2</b></td></tr>
+            <tr><td>6. Matriz de indicadores</td><td>Documental</td><td>Operacionalização de fórmula, fonte, responsável, periodicidade e evidência</td><td>Gerência Ambiental, Controladoria e Gerência Regional</td><td><b>M3</b></td></tr>
+            <tr><td>7. Diretrizes de implantação</td><td>Documental</td><td>Faseamento de implantação e priorização de requisitos</td><td>Equipe do PTT</td><td><b>M6 / M7</b></td></tr>
+            <tr><td>8. Validação institucional</td><td>Complementar (dado primário)</td><td>Instrumento estruturado + entrevista técnica</td><td>Gestor(es) da COGERH</td><td><b>M5</b></td></tr>
+            <tr><td>9. Consolidação do relatório</td><td>Documental</td><td>Redação técnica final e revisão</td><td>Equipe do PTT</td><td><b>Todas</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <h3 style="font-size:20px; margin-bottom:16px">Limitações metodológicas e mitigações</h3>
+    <div class="grid g3">
+      <div class="card"><span class="tag">Limitação 1</span><h3>Unidade não implantada</h3><p>Ausência de dados históricos próprios. <b>Mitigação:</b> gerência regional existente como linha de base comparativa, com projeção de metas e cálculo do impacto potencial (Δ).</p></div>
+      <div class="card"><span class="tag">Limitação 2</span><h3>Acesso condicionado</h3><p>Documentos internos dependem de autorização. <b>Mitigação:</b> solicitação formal aos setores responsáveis + uso complementar de documentos institucionais, normativos e registros gerenciais disponíveis.</p></div>
+      <div class="card"><span class="tag">Limitação 3</span><h3>Protótipo de baixa fidelidade</h3><p>Escopo do dashboard limitado. <b>Mitigação:</b> registro do SMAS-COGERH e de soluções de sensoriamento/automação como evolução futura, sem descaracterizar o escopo atual.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESULTADOS ============ -->
+<section id="resultados" class="alt reveal">
+  <div class="wrap">
+    <p class="kicker">Seção 3</p>
+    <h2>Resultados</h2>
+    <p class="section-lede">Das sete metas do PTT, <strong>seis estão concluídas</strong> (M1, M2, M3, M4, M6, M7); resta a M5 — validação com gestor, com submissão programada. Abaixo, o progresso, a arquitetura do modelo e o núcleo operacional: a matriz de 12 indicadores.</p>
+
+    <!-- Metas M1–M7 -->
+    <div class="grid g2" style="margin-bottom:56px">
+      <div class="card" data-p="100"><div class="meta-head"><b>M1 · Diagnóstico institucional</b><span class="meta-pct" style="color:var(--ok)">100%</span></div><p>Práticas de sustentabilidade e lacunas · matriz problema–causa–efeito consolidada.</p><div class="bar"><i class="done"></i></div><p class="status">Concluída — práticas e lacunas consolidadas por análise documental</p></div>
+      <div class="card" data-p="100"><div class="meta-head"><b>M2 · Matriz de requisitos</b><span class="meta-pct" style="color:var(--ok)">100%</span></div><p>Requisitos dos 4 elementos construtivos (FV, poço, LED, drenagem).</p><div class="bar"><i class="done"></i></div><p class="status">Concluída — requisitos vinculados aos elementos construtivos</p></div>
+      <div class="card" data-p="100"><div class="meta-head"><b>M3 · Matriz ESG + Controladoria</b><span class="meta-pct" style="color:var(--ok)">100%</span></div><p>≥ 12 indicadores com fórmula, fonte, responsável e evidência.</p><div class="bar"><i class="done"></i></div><p class="status">Concluída — versão 1 validada metodologicamente</p></div>
+      <div class="card" data-p="100"><div class="meta-head"><b>M4 · Componente GEO Verde</b><span class="meta-pct" style="color:var(--ok)">100%</span></div><p>Mecânicas de gamificação vinculadas a indicadores.</p><div class="bar"><i class="done"></i></div><p class="status">Concluída — 4 mecânicas especificadas</p></div>
+      <div class="card" data-p="20"><div class="meta-head"><b>M5 · Relatório de validação</b><span class="meta-pct" style="color:var(--bad)">A validar</span></div><p>Submissão a ≥ 1 gestor: clareza, aplicabilidade e viabilidade.</p><div class="bar"><i></i></div><p class="status">A validar — submissão ao gestor programada</p></div>
+      <div class="card" data-p="100"><div class="meta-head"><b>M6 · Impacto potencial</b><span class="meta-pct" style="color:var(--ok)">100%</span></div><p>Linha de base + meta projetada por dimensão (Δ).</p><div class="bar"><i class="done"></i></div><p class="status">Concluída — 4 dimensões com baseline definida</p></div>
+      <div class="card" data-p="100"><div class="meta-head"><b>M7 · Especificação do dashboard</b><span class="meta-pct" style="color:var(--ok)">100%</span></div><p>Protótipo de baixa fidelidade + requisitos funcionais.</p><div class="bar"><i class="done"></i></div><p class="status">Concluída — requisitos e protótipo entregues</p></div>
+    </div>
+
+    <!-- Figura 1 -->
+    <div class="tbl-block">
+      <p style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin-bottom:10px">Figura 1 — Arquitetura conceitual</p>
+      <div class="arch">
+        <div class="arch-cap">MIS-COGERH — Modelo Integrado de Sustentabilidade e Controladoria</div>
+        <div class="arch-dims">
+          <div class="arch-dim"><span class="glyph">🌿</span><h4 style="color:var(--sage)">A — Ambiental</h4><p>FV · Poço profundo · LED · Drenagem pluvial</p></div>
+          <div class="arch-dim"><span class="glyph">🤝</span><h4 style="color:var(--teal)">S — Social</h4><p>Capacitação · Acessibilidade · GEO Verde</p></div>
+          <div class="arch-dim"><span class="glyph">⚖️</span><h4 style="color:var(--gold)">G — Governança</h4><p>Rastreabilidade · Responsabilização · Transparência</p></div>
+          <div class="arch-dim"><span class="glyph">⚙️</span><h4 style="color:var(--blue)">C — Controladoria</h4><p>Rotinas · Conformidade · Tempestividade</p></div>
+        </div>
+        <div class="arch-band geo">🎮 GEO Verde — Gestão Ecoeficiente Operacional (gamificação transversal)</div>
+        <div class="arch-band dash">📊 Dashboard MIS-COGERH — visibilidade, metas, divulgação e capacitação</div>
+      </div>
+    </div>
+
+    <!-- Quadro 3 -->
+    <div class="tbl-block">
+      <div class="tbl-scroll">
+        <table>
+          <caption>Quadro 3 — Matriz de indicadores (versão 1) · núcleo operacional do modelo</caption>
+          <thead><tr><th>Dim.</th><th>Indicador</th><th>Fórmula</th><th>Fonte</th><th>Responsável</th><th>Period.</th><th>Evidência</th></tr></thead>
+          <tbody>
+            <tr><td><span class="pill pill-a">A</span></td><td>Eficiência hídrica</td><td>m³ água potável ÷ nº servidores</td><td>Hidrômetro + poço</td><td>G. Ambiental</td><td>Mensal</td><td>Leitura / conta d'água</td></tr>
+            <tr><td><span class="pill pill-a">A</span></td><td>Autossuficiência energética</td><td>(kWh FV ÷ kWh consumido) × 100</td><td>Inversor FV + fatura ENEL</td><td>G. Manutenção</td><td>Mensal</td><td>Relatório de geração + fatura</td></tr>
+            <tr><td><span class="pill pill-a">A</span></td><td>Aproveitamento pluvial</td><td>m³ reusado ÷ m³ demanda não potável</td><td>Medição do reservatório</td><td>G. Ambiental</td><td>Mensal</td><td>Registro de medição</td></tr>
+            <tr><td><span class="pill pill-s">S</span></td><td>Capacitação em sustentabilidade</td><td>(capacitados ÷ total) × 100</td><td>Registros de treinamento</td><td>G. Regional / RH</td><td>Semestral</td><td>Lista de presença / certificado</td></tr>
+            <tr><td><span class="pill pill-s">S</span></td><td>Acessibilidade e conforto</td><td>(itens NBR 9050 ÷ total) × 100</td><td>Projeto + vistoria</td><td>G. Manutenção</td><td>Anual</td><td>Laudo / checklist</td></tr>
+            <tr><td><span class="pill pill-s">S</span></td><td>Engajamento no GEO Verde</td><td>(ativos ÷ total) × 100</td><td>Plataforma GEO Verde</td><td>G. Regional</td><td>Trimestral</td><td>Relatório de gamificação</td></tr>
+            <tr><td><span class="pill pill-g">G</span></td><td>Cobertura de responsáveis</td><td>(c/ responsável ÷ total) × 100</td><td>Matriz de responsab.</td><td>Controladoria</td><td>Trimestral</td><td>Matriz assinada</td></tr>
+            <tr><td><span class="pill pill-g">G</span></td><td>Rastreabilidade de evidências</td><td>(c/ evidência ÷ total) × 100</td><td>Repositório de evidências</td><td>Controladoria</td><td>Trimestral</td><td>Relatório de auditoria</td></tr>
+            <tr><td><span class="pill pill-g">G</span></td><td>Transparência / divulgação</td><td>divulgados ÷ previstos</td><td>Dashboard / portal</td><td>G. Regional</td><td>Semestral</td><td>Publicação no portal</td></tr>
+            <tr><td><span class="pill pill-c">C</span></td><td>Cumprimento de rotinas</td><td>(realizadas ÷ previstas) × 100</td><td>Cronograma de controle</td><td>Controladoria</td><td>Trimestral</td><td>Atas / relatórios</td></tr>
+            <tr><td><span class="pill pill-c">C</span></td><td>Tratamento de NCs</td><td>(tratadas ÷ identificadas) × 100</td><td>Registro de NC</td><td>Controladoria</td><td>Trimestral</td><td>Plano de ação</td></tr>
+            <tr><td><span class="pill pill-c">C</span></td><td>Tempestividade de reporte</td><td>(no prazo ÷ total) × 100</td><td>Controle interno</td><td>Controladoria</td><td>Trimestral</td><td>Relatório datado</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Quadro 4 -->
+    <div class="tbl-block">
+      <div class="tbl-scroll">
+        <table>
+          <caption>Quadro 4 — Impacto potencial por dimensão (linha de base × meta = Δ)</caption>
+          <thead><tr><th>Dimensão</th><th>Indicador-âncora</th><th>Linha de base</th><th>Meta potencial</th><th>Medição do Δ</th></tr></thead>
+          <tbody>
+            <tr><td><span class="pill pill-a">Ambiental</span></td><td>Autossuficiência energética</td><td>Fatura de gerência regional existente (kWh da rede)</td><td><b>≥ 30%</b> via FV instalado</td><td>Δ % de autonomia pré × pós implantação</td></tr>
+            <tr><td><span class="pill pill-s">Social</span></td><td>Capacitação em sustentabilidade</td><td>Histórico RH-COGERH (% servidores/ano)</td><td>≥ meta % definida no PTT/ano</td><td>Δ de cobertura de treinamento por ciclo</td></tr>
+            <tr><td><span class="pill pill-g">Governança</span></td><td>Rastreabilidade de evidências</td><td>Ausência de registros formais (≈ 0%)</td><td><b>≥ 80%</b> com evidência registrada</td><td>Ganho de auditabilidade (pp de cobertura)</td></tr>
+            <tr><td><span class="pill pill-c">Controladoria</span></td><td>Cumprimento de rotinas</td><td>Sem rotina formal instituída</td><td><b>≥ 90%</b> de rotinas cumpridas</td><td>Ganho de controle gerencial (% de aderência)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- GEO Verde -->
+    <p style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin-bottom:10px">Quadro 5 — Programa GEO Verde · mecânicas de gamificação</p>
+    <div class="grid g2">
+      <div class="card"><span class="tag" style="background:var(--sage-soft);color:var(--sage)">G1</span><h3>Pontuação por meta atingida</h3><p>Indicador que atinge a meta trimestral ou mensal gera pontos ao servidor ou equipe responsável pelo registro e coleta. <b>Vínculo:</b> todos os indicadores A/S/G/C.</p></div>
+      <div class="card"><span class="tag" style="background:var(--sage-soft);color:var(--sage)">G2</span><h3>Ranking de engajamento</h3><p>Painel público no dashboard com classificação por participação nas rotinas e capacitações. <b>Vínculo:</b> Engajamento (S) e Transparência (G).</p></div>
+      <div class="card"><span class="tag" style="background:var(--sage-soft);color:var(--sage)">G3</span><h3>Selos de reconhecimento</h3><p>Emblemas por conquista específica: <em>Guardião Hídrico</em>, <em>Solarizador</em> e <em>Conformista</em>. <b>Vínculo:</b> A — hídrica/energia; C — tratamento de NCs.</p></div>
+      <div class="card"><span class="tag" style="background:var(--sage-soft);color:var(--sage)">G4</span><h3>Missões mensais</h3><p>Desafios coletivos com prazo definido (ex.: −5% de consumo hídrico no mês), divulgados no dashboard e no mural. <b>Vínculo:</b> A — hídrica e pluvial.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DASHBOARD ============ -->
+<section id="dashboard" class="reveal">
+  <div class="wrap">
+    <p class="kicker">Figura 2 · Protótipo interativo</p>
+    <h2>Dashboard MIS-COGERH</h2>
+    <p class="section-lede">Dashboard ao vivo hospedado em <a href="https://sosthenis.github.io/mis/" target="_blank" rel="noopener" style="color:var(--blue);font-weight:600">sosthenis.github.io/mis</a> — consolida as matrizes A/S/G/C em status semafórico, acompanha as metas M1–M7 e integra o GEO Verde. Coleta hoje manual; o SMAS-COGERH (sensoriamento IoT) é registrado como evolução futura, fora do escopo do presente PTT.</p>
+
+    <div class="dash-alert" role="status">
+      <span>⚡</span>
+      <div><b>Dashboard sob demanda.</b> Clique em <b>"Abrir dashboard"</b> para carregar o painel ao vivo aqui dentro da página. Preferindo tela cheia, use <b>"Abrir em nova aba"</b>.</div>
+    </div>
+
+    <div class="dash">
+      <div class="dash-top">
+        <b>MIS-COGERH · Sustentabilidade e Controladoria</b>
+        <span>G.R. Crato/CE · ao vivo · sosthenis.github.io/mis</span>
+      </div>
+      <div id="dashHolder" class="dash-holder">
+        <div class="dash-placeholder">
+          <span style="font-size:38px">📊</span>
+          <p style="font-family:var(--font-display);font-size:20px;margin:10px 0 6px">Painel MIS-COGERH</p>
+          <p style="font-size:14px;color:var(--ink-2);max-width:46ch;margin:0 auto 20px">Indicadores A/S/G/C, ranking GEO Verde e metas M1–M7 em tempo real.</p>
+          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+            <button class="btn btn-blue" id="loadDash">▶ Abrir dashboard</button>
+            <a class="btn btn-outline" href="https://sosthenis.github.io/mis/" target="_blank" rel="noopener">Abrir em nova aba ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quadro 6 -->
+    <div class="tbl-block" style="margin-top:48px">
+      <div class="tbl-scroll">
+        <table>
+          <caption>Quadro 6 — Requisitos funcionais do Dashboard</caption>
+          <thead><tr><th>Função</th><th>Descrição funcional</th></tr></thead>
+          <tbody>
+            <tr><td><b>Integração de dados</b></td><td>Consolida as matrizes A/S/G/C, convertendo coleta bruta em indicador calculado e status semafórico: verde, amarelo ou vermelho.</td></tr>
+            <tr><td><b>Acompanhamento de metas (M1–M7)</b></td><td>Sinalização por semáforo de todas as metas do PTT, com percentual de execução e prazo remanescente em painel.</td></tr>
+            <tr><td><b>Divulgação de resultados</b></td><td>Painel de transparência por dimensão, acessível ao público interno e, futuramente, ao portal da COGERH.</td></tr>
+            <tr><td><b>Aplicação de questionários</b></td><td>Módulo de survey por etapa e coleta do instrumento de validação institucional.</td></tr>
+            <tr><td><b>Capacitação</b></td><td>Mural de treinamentos e cursos rápidos vinculados ao indicador de capacitação em sustentabilidade.</td></tr>
+            <tr><td><b>Integração GEO Verde</b></td><td>Ranking e pontuação de engajamento por servidor, alimentando o indicador social e exibindo selos de reconhecimento.</td></tr>
+            <tr><td><b>Auditoria eletrônica</b></td><td>Histórico completo das operações, com justificativa obrigatória para registros fora do padrão, conforme os princípios de governança do modelo.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SÍNTESE ============ -->
+<section id="sintese" class="alt reveal">
+  <div class="wrap">
+    <p class="kicker">Seção 3.7</p>
+    <h2>Síntese dos resultados</h2>
+    <p class="section-lede">Correspondência entre cada meta, seu entregável, o status atual e a seção do PTT onde o resultado está documentado.</p>
+    <div class="tbl-scroll">
+      <table>
+        <caption>Quadro 7 — Metas × resultados × seção do PTT</caption>
+        <thead><tr><th>Meta</th><th>Entregável</th><th>Status</th><th>Seção / resultado</th></tr></thead>
+        <tbody>
+          <tr><td><b>M1</b></td><td>Diagnóstico institucional</td><td>🟢 Concluída — práticas e lacunas consolidadas por análise documental</td><td>Seção 2.2 / Quadro 1</td></tr>
+          <tr><td><b>M2</b></td><td>Matriz de requisitos sustentáveis</td><td>🟢 Concluída — requisitos vinculados aos elementos construtivos</td><td>Seção 3.2 / Figura 1</td></tr>
+          <tr><td><b>M3</b></td><td>Matriz ESG + Controladoria</td><td>🟢 Concluída — v1 validada metodologicamente</td><td>Seção 3.3 / Quadro 3</td></tr>
+          <tr><td><b>M4</b></td><td>Componente GEO Verde</td><td>🟢 Concluída — 4 mecânicas especificadas</td><td>Seção 3.5 / Quadro 5</td></tr>
+          <tr><td><b>M5</b></td><td>Relatório de validação</td><td>🟡 A validar — submissão ao gestor programada</td><td>Seção 2.2 / Etapa 8</td></tr>
+          <tr><td><b>M6</b></td><td>Quadro de impacto potencial</td><td>🟢 Concluída — 4 dimensões com linha de base definida</td><td>Seção 3.4 / Quadro 4</td></tr>
+          <tr><td><b>M7</b></td><td>Especificação do dashboard</td><td>🟢 Concluída — requisitos e protótipo de baixa fidelidade</td><td>Seção 3.6 / Quadro 6 e Figura 2</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REFERÊNCIAS ============ -->
+<section id="referencias" class="reveal">
+  <div class="wrap">
+    <p class="kicker">Bibliografia</p>
+    <h2>Referências</h2>
+    <div class="refs" style="margin-top:26px">
+      <ul>
+        <li>BARDIN, Laurence. <b>Análise de conteúdo.</b> Lisboa: Edições 70, 2011.</li>
+        <li>COGERH — Companhia de Gestão dos Recursos Hídricos do Ceará. <b>Documentos institucionais.</b> Fortaleza: COGERH, 2026.</li>
+        <li>ISO 14001:2015. <b>Sistemas de gestão ambiental</b> — Requisitos com orientações para uso. Genebra: ISO, 2015.</li>
+        <li>YIN, Robert K. <b>Estudo de caso: planejamento e métodos.</b> 5. ed. Porto Alegre: Bookman, 2018.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>MIS-COGERH</h4>
+        <p>Produto Técnico-Tecnológico do Mestrado Profissional em Administração e Controladoria (PPAC/UFC). Disciplina de Controladoria — Profª Alessandra Coutinho Vasconcelos.</p>
+      </div>
+      <div>
+        <h4>Equipe</h4>
+        <ul><li>Ana Christine</li><li>Daniel</li><li>Sósthenis L. Timóteo</li></ul>
+      </div>
+      <div>
+        <h4>Documento</h4>
+        <ul>
+          <li><a href="METODOLOGIA___NOVOS_ELEMENTOS.pdf" download>Baixar PDF ↓</a></li>
+          <li><a href="#produto">Produto e Metas</a></li>
+          <li><a href="#dashboard">Dashboard</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bar">Fortaleza · Julho de 2026 · Fonte: elaboração própria (2026)</div>
+  </div>
+</footer>
+
+<button id="btnTop" aria-label="Voltar ao topo">↑</button>
+
+<script>
+/* ---------- Menu mobile ---------- */
+const menuBtn = document.getElementById('menuBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+menuBtn.addEventListener('click', () => {
+  mobileMenu.style.display = mobileMenu.style.display === 'block' ? 'none' : 'block';
+});
+mobileMenu.querySelectorAll('a').forEach(a =>
+  a.addEventListener('click', () => mobileMenu.style.display = 'none'));
+
+/* ---------- Reveal + progress bars ---------- */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in');
+    e.target.querySelectorAll('[data-p]').forEach(el => {
+      const bar = el.querySelector('.bar i');
+      if (bar) bar.style.width = el.dataset.p + '%';
+    });
+    io.unobserve(e.target);
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* ---------- Dashboard ao vivo: carrega o iframe só quando o usuário pedir ---------- */
+const DASH_URL = 'https://sosthenis.github.io/mis/';
+document.getElementById('loadDash').addEventListener('click', () => {
+  document.getElementById('dashHolder').innerHTML =
+    '<iframe src="' + DASH_URL + '" title="Dashboard MIS-COGERH" loading="lazy" ' +
+    'referrerpolicy="no-referrer" allow="fullscreen"></iframe>';
+});
+
+/* ---------- Navegação por âncora à prova de sandbox ----------
+   Em previews embarcados (ex.: claude.ai), hrefs com #hash podem ser
+   reescritos para URLs externas. Interceptamos o clique e rolamos
+   diretamente até a seção — funciona no preview E no GitHub Pages. */
+document.querySelectorAll('a[href*="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const hash = a.getAttribute('href').split('#')[1];
+    if (!hash) return;
+    const target = document.getElementById(hash);
+    if (!target) return;
+    e.preventDefault();
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (history.replaceState) history.replaceState(null, '', '#' + hash);
+  });
+});
+
+/* ---------- Voltar ao topo ---------- */
+const btnTop = document.getElementById('btnTop');
+window.addEventListener('scroll', () => {
+  const show = window.scrollY > 500;
+  btnTop.style.opacity = show ? '1' : '0';
+  btnTop.style.pointerEvents = show ? 'auto' : 'none';
+}, { passive: true });
+btnTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+</script>
+</body>
+</html>
